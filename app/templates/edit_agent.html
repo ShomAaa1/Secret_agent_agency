@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="edit-container">
+    <h2>Редактировать данные агента: {{ agent.codename }}</h2>
+
+    <form method="POST" class="agent-form">
+        <label>Кодовое имя</label>
+        <input type="text" name="codename" value="{{ agent.codename }}" required>
+
+        <label>Телефон</label>
+        <input type="text" name="phone" value="{{ agent.phone }}">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ agent.email }}">
+
+        <label>Уровень доступа</label>
+        <select name="access_level">
+            <option {% if agent.access_level=="Секретно" %}selected{% endif %}>Секретно</option>
+            <option {% if agent.access_level=="Совершенно секретно" %}selected{% endif %}>Совершенно секретно</option>
+            <option {% if agent.access_level=="Строго конфиденциально" %}selected{% endif %}>Строго конфиденциально</option>
+        </select>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Сохранить</button>
+            <a href="{{ url_for('agents.view_agent', id=agent.id) }}" class="btn">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

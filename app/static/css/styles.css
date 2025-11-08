@@ -1,0 +1,327 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);   
+}
+
+input, select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+}
+
+main {
+    padding-top: 80px;
+}
+
+/* Навигация */
+.navbar {
+    background-color: var(--secondary-bg);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 2px solid #00bcd4;
+    box-shadow: 0 0 10px #00bcd4;
+}
+
+.logo {
+    font-size: 1.4rem;
+    color: #00bcd4;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #00bcd4;
+}
+
+/* Контейнер */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* === Таблица агентов === */
+.agent-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.agent-table th,
+.agent-table td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: left;
+}
+
+.agent-table th {
+    color: #00bcd4;
+}
+
+.agent-table tr:hover {
+    background-color: #333;
+}
+
+.agent-table td {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Контейнер для кнопок */
+.agent-table td .actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+/* Чтобы форма удаления не ломала layout */
+.inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* === Единый стиль всех кнопок === */
+.btn,
+button.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    font-weight: 500;
+    text-decoration: none;
+    min-width: 110px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
+
+/* Убираем разницу между <a> и <button> */
+.btn:focus,
+button.btn:focus {
+    outline: none;
+}
+
+button.btn {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Эффект при наведении */
+.btn:hover,
+button.btn:hover {
+    background-color: #0097a7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+}
+
+/* === Форма фильтра/поиска === */
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-form input[type="text"],
+.filter-form select {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.filter-form .btn {
+    min-width: 110px;
+}
+
+/* === Досье агента === */
+.agent-profile {
+    background: var(--secondary-bg);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.2);
+}
+
+.agent-profile h2 {
+    color: #00bcd4;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Список данных агента */
+.agent-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.agent-info li {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 8px;
+    transition: background 0.3s;
+}
+
+.agent-info li:hover {
+    background: #222;
+}
+
+/* Блок кнопок под досье */
+.agent-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 560px) {
+    .agent-actions,
+    .agent-table td .actions,
+    .filter-form {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        min-width: 120px;
+    }
+}
+
+/* === Форма добавления/редактирования агента === */
+.form-container {
+    background: var(--secondary-bg);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.2);
+}
+
+.form-container h2 {
+    color: #00bcd4;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Сама форма */
+.agent-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Метки */
+.agent-form label {
+    font-weight: 500;
+}
+
+/* Поля ввода */
+.agent-form input,
+.agent-form select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* При фокусе — подсветка акцентом */
+.agent-form input:focus,
+.agent-form select:focus {
+    outline: none;
+    border-color: #00bcd4;
+    box-shadow: 0 0 6px #00bcd4;
+}
+
+.edit-container {
+    background: var(--secondary-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.2);
+}
+
+.edit-container h2 {
+    color: #00bcd4;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #111;
+    --primary-color: #00bcd4;
+    --secondary-bg: #e0e0e0;
+    --input-bg: #fff;
+    --input-border: #ccc;
+    --btn-bg: #00bcd4;
+    --btn-text: #111;
+}
+
+.dark_theme {
+    --bg-color: #0e0e0e;
+    --text-color: #eaeaea;
+    --primary-color: #00bcd4;
+    --secondary-bg: #1a1a1a;
+    --input-bg: #111;
+    --input-border: #333;
+    --btn-bg: #00bcd4;
+    --btn-text: #0e0e0e;
+}

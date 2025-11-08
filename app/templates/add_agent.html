@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h2>Добавить нового агента</h2>
+    <form method="POST" class="agent-form">
+        <label>Кодовое имя</label>
+        <input type="text" name="codename" required>
+
+        <label>Телефон</label>
+        <input type="text" name="phone">
+        
+        <label>Email</label>
+        <input type="email" name="email">
+        
+        <label>Уровень доступа</label>
+        <select name="access_level">
+            <option>Секретно</option>
+            <option>Совершенно секретно</option>
+            <option>Строго конфиденциально</option>
+        </select>
+
+        <button type="submit" class="btn">Добавить</button>
+    </form>
+</div>
+{% endblock %}

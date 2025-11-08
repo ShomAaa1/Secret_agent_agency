@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список агентов</h2>
+
+<form method="GET" action="{{ url_for('agents.list_agents') }}" class="filter-form">
+    <input type="text" name="q" placeholder="Поиск по кодовому имени" value="{{ search_query or '' }}">
+    <select name="access_level">
+        <option {% if access_filter == 'Все' or not access_filter %}selected{% endif %}>Все</option>
+        <option {% if access_filter == "Секретно" %}selected{% endif %}>Секретно</option>
+        <option {% if access_filter == "Совершенно секретно" %}selected{% endif %}>Совершенно секретно</option>
+        <option {% if access_filter == "Строго конфиденциально" %}selected{% endif %}>Строго конфиденциально</option>
+    </select>
+    <button type="submit" class="btn">Фильтровать</button>
+</form>
+
+<table class="agent-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Кодовое имя</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Уровень доступа</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for agent in agents %}
+        <tr>
+            <td>{{ agent.id }}</td>
+            <td>{{ agent.codename }}</td>
+            <td>{{ agent.phone }}</td>
+            <td>{{ agent.email }}</td>
+            <td>{{ agent.access_level }}</td>
+            <td>
+                <a href="{{ url_for('agents.view_agent', id=agent.id) }}" class="btn btn-info">Просмотр</a>
+                <a href="{{ url_for('agents.edit_agent', id=agent.id) }}" class="btn btn-warning">Редактировать</a>
+                <form action="{{ url_for('agents.delete_agent', id=agent.id) }}" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

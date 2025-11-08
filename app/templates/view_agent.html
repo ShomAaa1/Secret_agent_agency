@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="agent-profile">
+    <h2>Досье агента: {{ agent.codename }}</h2>
+    <ul class="agent-info">
+        <li><strong>ID:</strong> {{ agent.id }}</li>
+        <li><strong>Кодовое имя:</strong> {{ agent.codename }}</li>
+        <li><strong>Телефон:</strong> {{ agent.phone }}</li>
+        <li><strong>Email:</strong> {{ agent.email }}</li>
+        <li><strong>Уровень доступа:</strong> {{ agent.access_level }}</li>
+    </ul>
+    <div class="agent-actions">
+        <a href="{{ url_for('agents.edit_agent', id=agent.id) }}" class="btn">Редактировать</a>
+        <form action="{{ url_for('agents.delete_agent', id=agent.id) }}" method="POST" class="inline-form">
+            <button type="submit" class="btn">Удалить</button>
+        </form>
+        <a href="{{ url_for('agents.send_message', agent_id=agent.id) }}" class="btn">Срочное сообщение</a>
+        <a href="{{ url_for('agents.list_agents') }}" class="btn">Назад</a>
+    </div>
+</div>
+{% endblock %}
